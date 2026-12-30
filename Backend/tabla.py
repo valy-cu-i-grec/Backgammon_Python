@@ -87,3 +87,28 @@ class Tabla:
         copie.bara = self.bara.copy()
         copie.scoase = self.scoase.copy()
         return copie
+
+    def _formateaza_coloana(self, index: int) ->str:
+        val = self.coloane[index]
+        if val > 0:
+            return f"{val}A"
+        elif val < 0:
+            return f"{abs(val)}N"
+        return "."
+
+    def __str__(self) -> str:
+        sus_stanga = " ".join(f"{self._formateaza_coloana(i):>3}" for i in range(12, 18))
+        sus_dreapta = " ".join(f"{self._formateaza_coloana(i):>3}" for i in range(18, 24))
+        jos_stanga = " ".join(f"{self._formateaza_coloana(i):>3}" for i in range(11, 5, -1))
+        jos_dreapta = " ".join(f"{self._formateaza_coloana(i):>3}" for i in range(5, -1, -1))
+        linii = [
+            " 12  13  14  15  16  17  | BARA |  18  19  20  21  22  23",
+            "-" * 58,
+            f"{sus_stanga}  |  {self.bara[Jucator.ALB]}A  | {sus_dreapta}",
+            f"{' ' * 25}|      |",
+            f"{jos_stanga}  |  {self.bara[Jucator.NEGRU]}N  | {jos_dreapta}",
+            "-" * 58,
+            " 11  10   9   8   7   6  | BARA |   5   4   3   2   1   0",
+            f"Scoase -> ALB: {self.scoase[Jucator.ALB]} | NEGRU: {self.scoase[Jucator.NEGRU]}",
+        ]
+        return "\n".join(linii)
